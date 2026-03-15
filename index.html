@@ -13,22 +13,22 @@
        CSS CUSTOM PROPERTIES
     ============================================================ */
     :root {
-      --bg-0:       #080808;
-      --bg-1:       #0d0d0d;
-      --bg-2:       #111111;
-      --bg-3:       #161616;
-      --bg-3h:      #1b1b1b;
-      --steel-1:    #1e1e1e;
-      --steel-2:    #2a2a2a;
-      --steel-3:    #3a3a3a;
-      --text-1:     #f0f0f0;
-      --text-2:     #909090;
-      --text-3:     #505050;
+      --bg-0:       #ebebeb;
+      --bg-1:       #f0f0f0;
+      --bg-2:       #e8e8e8;
+      --bg-3:       #e0e0e0;
+      --bg-3h:      #d8d8d8;
+      --steel-1:    #d4d4d4;
+      --steel-2:    #c8c8c8;
+      --steel-3:    #b8b8b8;
+      --text-1:     #111111;
+      --text-2:     #555555;
+      --text-3:     #999999;
       --accent:     #cc2020;
       --accent-dk:  #a81a1a;
-      --accent-glow:rgba(204,32,32,0.18);
-      --border-1:   #222222;
-      --border-2:   #2e2e2e;
+      --accent-glow:rgba(204,32,32,0.12);
+      --border-1:   #cccccc;
+      --border-2:   #bbbbbb;
       --fh: 'Barlow Condensed', sans-serif;
       --fb: 'Inter', sans-serif;
       --ease: cubic-bezier(0.25,0.46,0.45,0.94);
@@ -170,7 +170,7 @@
       font-family: var(--fh);
       font-weight: 900;
       color: transparent;
-      -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+      -webkit-text-stroke: 1px rgba(0,0,0,0.07);
       letter-spacing: 0.08em;
       user-select: none;
       pointer-events: none;
@@ -188,7 +188,7 @@
       transition: background 0.4s var(--ease), padding 0.4s var(--ease), border-color 0.4s var(--ease), backdrop-filter 0.4s;
     }
     .nav.stuck {
-      background: rgba(8,8,8,0.96);
+      background: rgba(235,235,235,0.97);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       padding: 1rem 0;
@@ -346,7 +346,7 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 70% 80% at 40% 50%, transparent 0%, rgba(8,8,8,0.85) 75%),
+        radial-gradient(ellipse 70% 80% at 40% 50%, transparent 0%, rgba(235,235,235,0.82) 75%),
         radial-gradient(ellipse 30% 40% at 85% 15%, rgba(204,32,32,0.04) 0%, transparent 60%);
       pointer-events: none;
     }
@@ -947,7 +947,7 @@
       font-size: 5.5rem;
       font-weight: 900;
       color: transparent;
-      -webkit-text-stroke: 1px rgba(255,255,255,0.035);
+      -webkit-text-stroke: 1px rgba(0,0,0,0.07);
       line-height: 1;
       user-select: none;
     }
