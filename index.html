@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATIS s.r.o. — Lineární technika a strojní komponenty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES
+    ============================================================ */
+    :root {
+      --bg-0:       #080808;
+      --bg-1:       #0d0d0d;
+      --bg-2:       #111111;
+      --bg-3:       #161616;
+      --bg-3h:      #1b1b1b;
+      --steel-1:    #1e1e1e;
+      --steel-2:    #2a2a2a;
+      --steel-3:    #3a3a3a;
+      --text-1:     #f0f0f0;
+      --text-2:     #909090;
+      --text-3:     #505050;
+      --accent:     #f5a623;
+      --accent-dk:  #d4891a;
+      --accent-glow:rgba(245,166,35,0.18);
+      --border-1:   #222222;
+      --border-2:   #2e2e2e;
+      --fh: 'Barlow Condensed', sans-serif;
+      --fb: 'Inter', sans-serif;
+      --ease: cubic-bezier(0.25,0.46,0.45,0.94);
+      --t:   0.28s;
+      --tf:  0.15s;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-1);
+      color: var(--text-1);
+      font-family: var(--fb);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Global grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 250px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+    ============================================================ */
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    /* ============================================================
+       ANIMATION UTILITIES
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+    .reveal.from-left { transform: translateX(-28px); }
+    .reveal.from-right { transform: translateX(28px); }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate(0);
+    }
+
+    /* Section label chip */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--fh);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.125rem;
+    }
+    .chip::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Section heading */
+    .sec-title {
+      font-family: var(--fh);
+      font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      font-family: var(--fh);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.875rem 1.75rem;
+      transition: var(--tf);
+      white-space: nowrap;
+    }
+    .btn-solid {
+      background: var(--accent);
+      color: #000;
+      border: 2px solid var(--accent);
+    }
+    .btn-solid:hover { background: var(--accent-dk); border-color: var(--accent-dk); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-1);
+      border: 2px solid var(--border-2);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-lg { font-size: 0.9rem; padding: 1.05rem 2.25rem; }
+
+    /* Arrow link */
+    .arrow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--fh);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: gap var(--tf);
+    }
+    .arrow-link:hover { gap: 0.9rem; }
+
+    /* Decorative ghost text */
+    .ghost-text {
+      font-family: var(--fh);
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+      letter-spacing: 0.08em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 1.625rem 0;
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s var(--ease), padding 0.4s var(--ease), border-color 0.4s var(--ease), backdrop-filter 0.4s;
+    }
+    .nav.stuck {
+      background: rgba(8,8,8,0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 1rem 0;
+      border-color: var(--border-1);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-logo {
+      font-family: var(--fh);
+      font-size: 1.875rem;
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-1);
+      flex-shrink: 0;
+    }
+    .nav-logo em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.125rem;
+    }
+    .nav-links a {
+      font-family: var(--fh);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-2);
+      padding: 0.5rem 0.875rem;
+      position: relative;
+      transition: color var(--tf);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0.875rem; right: 0.875rem;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--t) var(--ease);
+    }
+    .nav-links a:hover { color: var(--text-1); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-shrink: 0;
+    }
+    .nav-tel {
+      font-family: var(--fh);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-2);
+      transition: color var(--tf);
+    }
+    .nav-tel:hover { color: var(--accent); }
+
+    /* Hamburger */
+    .ham {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 6px;
+      z-index: 1001;
+    }
+    .ham span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-1);
+      transition: transform var(--t) var(--ease), opacity var(--tf);
+    }
+    .ham.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .ham.open span:nth-child(2) { opacity: 0; }
+    .ham.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mob-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 850;
+      background: var(--bg-0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--t) var(--ease);
+    }
+    .mob-menu.open { opacity: 1; pointer-events: all; }
+    .mob-menu a {
+      font-family: var(--fh);
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-1);
+      transition: color var(--tf);
+    }
+    .mob-menu a:hover { color: var(--accent); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--bg-0);
+    }
+
+    /* Tech grid */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245,166,35,0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,166,35,0.055) 1px, transparent 1px);
+      background-size: 64px 64px;
+      will-change: transform;
+    }
+
+    /* Dot crosshairs at grid intersections */
+    .hero-grid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(245,166,35,0.35) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Radial vignette */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 40% 50%, transparent 0%, rgba(8,8,8,0.85) 75%),
+        radial-gradient(ellipse 30% 40% at 85% 15%, rgba(245,166,35,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Blueprint engineering SVG */
+    .hero-bp {
+      position: absolute;
+      right: -4%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(620px, 55vw);
+      height: min(620px, 55vw);
+      pointer-events: none;
+      opacity: 0.07;
+      will-change: transform;
+    }
+    .hero-bp circle { fill: none; stroke: #f5a623; stroke-width: 0.5; }
+    .hero-bp line  { stroke: #f5a623; stroke-width: 0.4; }
+    .hero-bp rect  { fill: none; stroke: #f5a623; stroke-width: 0.4; }
+    .hero-bp text  { fill: #f5a623; font-size: 8px; font-family: monospace; letter-spacing: 0.05em; }
+
+    /* Horizontal scan line animation */
+    .hero-scan {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--accent) 40%, var(--accent) 60%, transparent 100%);
+      animation: scan 4s ease-in-out infinite;
+    }
+    @keyframes scan {
+      0%,100% { opacity: 0; transform: scaleX(0.2); }
+      50%      { opacity: 1; transform: scaleX(1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 9rem 0 5rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--fh);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s var(--ease) forwards;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 36px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--fh);
+      font-size: clamp(4.5rem, 13vw, 11rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 0.88;
+      margin-bottom: 2.25rem;
+      max-width: 950px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.35s var(--ease) forwards;
+    }
+    .hero-title .row-2 {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--text-1);
+    }
+    .hero-title .row-3 {
+      display: block;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--text-2);
+      max-width: 500px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+      border-left: 2px solid var(--accent);
+      padding-left: 1.375rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s var(--ease) forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.65s var(--ease) forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll indicator */
+    .hero-scroll-ind {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.625rem;
+      font-family: var(--fh);
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollBob 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollBob {
+      0%,100% { opacity: 0.3; transform: scaleY(0.4) translateY(-50%); transform-origin: top; }
+      50%      { opacity: 1;   transform: scaleY(1)   translateY(0);    }
+    }
+
+    /* ============================================================
+       STATS BAR
+    ============================================================ */
+    .stats {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border-1);
+      border-bottom: 1px solid var(--border-1);
+      position: relative;
+      overflow: hidden;
+    }
+    .stats::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      padding: 3.25rem 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border-1);
+      position: relative;
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      display: block;
+      font-family: var(--fh);
+      font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+    .stat-lbl {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-2);
+    }
+
+    /* ============================================================
+       PRODUCTS
+    ============================================================ */
+    .products {
+      padding: 8rem 0;
+      background: var(--bg-1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .products-ghost {
+      position: absolute;
+      top: 3rem;
+      right: -2rem;
+      font-size: clamp(5rem, 12vw, 9rem);
+      line-height: 1;
+      opacity: 1;
+    }
+
+    .products-hd { margin-bottom: 4.5rem; }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border-1);
+    }
+
+    .prod-card {
+      background: var(--bg-3);
+      padding: 2.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--t) var(--ease);
+      cursor: default;
+    }
+    .prod-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--t) var(--ease);
+    }
+    .prod-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity var(--t) var(--ease);
+    }
+    .prod-card:hover { background: var(--bg-3h); }
+    .prod-card:hover::before { transform: scaleX(1); }
+    .prod-card:hover::after  { opacity: 1; }
+
+    .prod-num {
+      font-family: var(--fh);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      color: var(--text-3);
+      margin-bottom: 1.125rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .prod-icon {
+      width: 44px;
+      height: 44px;
+      color: var(--accent);
+      margin-bottom: 1.375rem;
+      opacity: 0.65;
+      transition: opacity var(--t);
+      position: relative;
+      z-index: 1;
+    }
+    .prod-card:hover .prod-icon { opacity: 1; }
+
+    .prod-title {
+      font-family: var(--fh);
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 0.875rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .prod-desc {
+      font-size: 0.85rem;
+      color: var(--text-2);
+      line-height: 1.65;
+      margin-bottom: 1.625rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ============================================================
+       WINKEL SPOTLIGHT
+    ============================================================ */
+    .spotlight {
+      padding: 7rem 0;
+      background: var(--bg-2);
+      border-top: 1px solid var(--border-1);
+      border-bottom: 1px solid var(--border-1);
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -8%;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(245,166,35,0.04) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .spot-hd { margin-bottom: 3.5rem; }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--border-1);
+    }
+
+    .spot-card {
+      background: var(--bg-3);
+      padding: 3.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--t) var(--ease);
+    }
+    .spot-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.45s var(--ease);
+    }
+    .spot-card:hover { background: var(--bg-3h); }
+    .spot-card:hover::before { transform: scaleY(1); }
+
+    .spot-brand {
+      font-family: var(--fh);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .spot-title {
+      font-family: var(--fh);
+      font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 1.125rem;
+    }
+
+    .spot-desc {
+      font-size: 0.88rem;
+      color: var(--text-2);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .spot-bg-letter {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.75rem;
+      font-family: var(--fh);
+      font-size: 7rem;
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(245,166,35,0.07);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ============================================================
+       PARTNERS MARQUEE
+    ============================================================ */
+    .partners {
+      padding: 5.5rem 0;
+      background: var(--bg-1);
+      overflow: hidden;
+    }
+
+    .partners-hd { margin-bottom: 3rem; }
+
+    .marquee-track {
+      position: relative;
+      overflow: hidden;
+    }
+    .marquee-track::before,
+    .marquee-track::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 100px;
+      z-index: 1;
+    }
+    .marquee-track::before { left: 0;  background: linear-gradient(to right, var(--bg-1), transparent); }
+    .marquee-track::after  { right: 0; background: linear-gradient(to left,  var(--bg-1), transparent); }
+
+    .marquee-belt {
+      display: flex;
+      animation: marquee 22s linear infinite;
+      width: max-content;
+    }
+    .marquee-belt:hover { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .partner-chip {
+      padding: 1.5rem 3rem;
+      border-right: 1px solid var(--border-1);
+      font-family: var(--fh);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      transition: color var(--tf);
+      white-space: nowrap;
+    }
+    .partner-chip:hover { color: var(--accent); }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    .about {
+      padding: 8rem 0;
+      background: var(--bg-2);
+      border-top: 1px solid var(--border-1);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-body p {
+      font-size: 0.95rem;
+      color: var(--text-2);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+    .about-body p:last-child { margin-bottom: 0; }
+
+    .about-card {
+      background: var(--bg-3);
+      border: 1px solid var(--border-1);
+    }
+
+    .about-row {
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border-1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .about-row:last-child { border-bottom: none; }
+
+    .about-key {
+      font-family: var(--fh);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .about-val {
+      font-size: 0.92rem;
+      color: var(--text-1);
+      font-weight: 400;
+    }
+
+    /* Map placeholder */
+    .map-ph {
+      margin-top: 1px;
+      height: 200px;
+      background: var(--bg-3);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-ph::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245,166,35,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,166,35,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .map-pin-el {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+    }
+    .map-pin-el svg { width: 30px; height: 30px; }
+    .map-pin-el span {
+      font-family: var(--fh);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    /* ============================================================
+       BLOG
+    ============================================================ */
+    .blog {
+      padding: 8rem 0;
+      background: var(--bg-1);
+    }
+
+    .blog-hd {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--border-1);
+    }
+
+    .blog-card {
+      background: var(--bg-3);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--t) var(--ease);
+    }
+    .blog-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--t) var(--ease);
+    }
+    .blog-card:hover { background: var(--bg-3h); }
+    .blog-card:hover::after { transform: scaleX(1); }
+
+    .blog-date {
+      font-family: var(--fh);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 1.25rem;
+    }
+
+    .blog-title {
+      font-family: var(--fh);
+      font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      transition: color var(--tf);
+    }
+    .blog-card:hover .blog-title { color: var(--accent); }
+
+    .blog-excerpt {
+      font-size: 0.85rem;
+      color: var(--text-2);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .blog-n {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 2rem;
+      font-family: var(--fh);
+      font-size: 5.5rem;
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.035);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    .cta-band {
+      padding: 6.5rem 0;
+      background: var(--bg-2);
+      border-top: 1px solid var(--border-1);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(245,166,35,0.07) 0%, transparent 45%),
+        linear-gradient(315deg, rgba(245,166,35,0.04) 0%, transparent 45%);
+    }
+    .cta-band::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--accent) 30%, var(--accent) 70%, transparent 100%);
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-copy { flex: 1; min-width: 280px; }
+
+    .cta-title {
+      font-family: var(--fh);
+      font-size: clamp(2rem, 4.5vw, 3.75rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.0;
+      margin-bottom: 0.75rem;
+    }
+    .cta-sub {
+      font-size: 1rem;
+      color: var(--text-2);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border-1);
+      padding: 5.5rem 0 2.5rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border-1);
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--fh);
+      font-size: 2.375rem;
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      margin-bottom: 1.125rem;
+    }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+
+    .footer-tag {
+      font-size: 0.85rem;
+      color: var(--text-2);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-contact a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-2);
+      margin-bottom: 0.45rem;
+      transition: color var(--tf);
+    }
+    .footer-contact a:hover { color: var(--accent); }
+
+    .footer-col-ttl {
+      font-family: var(--fh);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--text-1);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-1);
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-2);
+      margin-bottom: 0.575rem;
+      transition: color var(--tf);
+    }
+    .footer-col a:hover { color: var(--accent); }
+
+    .footer-bot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy,
+    .footer-reg {
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    .lang-sw {
+      display: flex;
+      gap: 2px;
+    }
+    .lang-btn {
+      font-family: var(--fh);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      padding: 0.35rem 0.625rem;
+      border: 1px solid var(--border-2);
+      color: var(--text-3);
+      transition: all var(--tf);
+    }
+    .lang-btn.active,
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1100px) {
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      .about-grid { gap: 3.5rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-right { display: none; }
+      .ham { display: flex; }
+
+      .hero-bp { opacity: 0.04; width: 90vw; right: -30%; }
+      .hero-scroll-ind { display: none; }
+
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(3) { border-top: 1px solid var(--border-1); border-right: 1px solid var(--border-1); }
+      .stat:nth-child(4) { border-top: 1px solid var(--border-1); }
+
+      .prod-grid  { grid-template-columns: 1fr; }
+      .spot-grid  { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .blog-grid  { grid-template-columns: 1fr; }
+
+      .blog-hd    { flex-direction: column; align-items: flex-start; }
+      .cta-inner  { flex-direction: column; text-align: center; }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .footer-bot { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 0 1.25rem; }
+      .hero-title { font-size: clamp(3.5rem, 18vw, 6rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       MOBILE MENU
+  ============================================================ -->
+  <nav class="mob-menu" id="mobMenu" aria-label="Mobilní navigace">
+    <a href="#produkty"  onclick="closeMenu()">Produkty</a>
+    <a href="#katalogy"  onclick="closeMenu()">Katalogy</a>
+    <a href="#cad"       onclick="closeMenu()">CAD</a>
+    <a href="#o-firme"   onclick="closeMenu()">O firmě</a>
+    <a href="#kontakty"  onclick="closeMenu()">Kontakty</a>
+    <a href="#poptavka"  class="btn btn-solid btn-lg" style="margin-top:1.5rem" onclick="closeMenu()">Poptávka</a>
+  </nav>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="MATIS s.r.o.">MAT<em>I</em>S</a>
+
+        <nav class="nav-links" aria-label="Hlavní navigace">
+          <a href="#produkty">Produkty</a>
+          <a href="#katalogy">Katalogy</a>
+          <a href="#cad">CAD</a>
+          <a href="#o-firme">O firmě</a>
+          <a href="#kontakty">Kontakty</a>
+        </nav>
+
+        <div class="nav-right">
+          <a href="tel:+420541244900" class="nav-tel">+420 541 244 900</a>
+          <a href="#poptavka" class="btn btn-solid">Poptávka</a>
+        </div>
+
+        <button class="ham" id="ham" aria-label="Otevřít menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero-grid" id="heroGrid"></div>
+      <div class="hero-vignette"></div>
+
+      <!-- Blueprint SVG -->
+      <svg class="hero-bp" id="heroBp" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="300" cy="300" r="290"/>
+        <circle cx="300" cy="300" r="230"/>
+        <circle cx="300" cy="300" r="170"/>
+        <circle cx="300" cy="300" r="110"/>
+        <circle cx="300" cy="300" r="50"/>
+        <circle cx="300" cy="300" r="12"/>
+        <!-- Axes -->
+        <line x1="10" y1="300" x2="590" y2="300"/>
+        <line x1="300" y1="10" x2="300" y2="590"/>
+        <line x1="95" y1="95" x2="505" y2="505"/>
+        <line x1="505" y1="95" x2="95" y2="505"/>
+        <!-- Tick marks on circle -->
+        <line x1="300" y1="10" x2="300" y2="25"/>
+        <line x1="300" y1="575" x2="300" y2="590"/>
+        <line x1="10" y1="300" x2="25" y2="300"/>
+        <line x1="575" y1="300" x2="590" y2="300"/>
+        <!-- Crosshair details -->
+        <rect x="288" y="288" width="24" height="24"/>
+        <!-- Dimension lines -->
+        <line x1="130" y1="550" x2="470" y2="550"/>
+        <line x1="130" y1="545" x2="130" y2="555"/>
+        <line x1="470" y1="545" x2="470" y2="555"/>
+        <text x="295" y="560">Ø 340</text>
+        <!-- Corner detail -->
+        <rect x="30" y="30" width="60" height="60"/>
+        <line x1="60" y1="30" x2="60" y2="90"/>
+        <line x1="30" y1="60" x2="90" y2="60"/>
+        <!-- Bottom annotation -->
+        <text x="155" y="592">MATIS s.r.o. — Lineární systémy</text>
+      </svg>
+
+      <div class="wrap">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Lineární technika · Pohony · Strojní komponenty</p>
+
+          <h1 class="hero-title" id="hero-heading">
+            NEJEN
+            <span class="row-2">LINEÁRNÍ</span>
+            <span class="row-3">VEDENÍ</span>
+          </h1>
+
+          <p class="hero-sub">
+            Specialisté na lineární techniku, pohony a strojní komponenty
+            pro průmyslovou automatizaci. Prémiové systémy, rychlá expedice.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#produkty" class="btn btn-solid btn-lg">Prohlédnout produkty</a>
+            <a href="#katalogy" class="btn btn-ghost btn-lg">Stáhnout katalog</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scan" aria-hidden="true"></div>
+
+      <div class="hero-scroll-ind" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STATS BAR
+    ============================================================ -->
+    <section class="stats" aria-label="Klíčové statistiky">
+      <div class="wrap">
+        <div class="stats-row">
+          <div class="stat reveal">
+            <span class="stat-num" data-count="30" data-suffix="+">0+</span>
+            <span class="stat-lbl">let zkušeností</span>
+          </div>
+          <div class="stat reveal" style="transition-delay:.1s">
+            <span class="stat-num" data-count="6" data-suffix="">0</span>
+            <span class="stat-lbl">kategorií produktů</span>
+          </div>
+          <div class="stat reveal" style="transition-delay:.2s">
+            <span class="stat-num" data-count="8" data-suffix="">0</span>
+            <span class="stat-lbl">prémiových dodavatelů</span>
+          </div>
+          <div class="stat reveal" style="transition-delay:.3s">
+            <span class="stat-num">24h</span>
+            <span class="stat-lbl">expedice</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PRODUCTS
+    ============================================================ -->
+    <section class="products" id="produkty" aria-labelledby="prod-heading">
+      <div class="products-ghost ghost-text" aria-hidden="true">PRODUKTY</div>
+
+      <div class="wrap">
+        <div class="products-hd">
+          <p class="chip reveal">Sortiment</p>
+          <h2 class="sec-title reveal" style="transition-delay:.1s" id="prod-heading">Naše produkty</h2>
+        </div>
+
+        <div class="prod-grid">
+
+          <!-- 01 -->
+          <article class="prod-card reveal">
+            <p class="prod-num">01</p>
+            <svg class="prod-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <rect x="3" y="19" width="38" height="6" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="13" width="16" height="18" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="3" y1="22" x2="11" y2="22" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="33" y1="22" x2="41" y2="22" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="22" y1="19" x2="22" y2="13" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <h3 class="prod-title">Lineární moduly a aktuátory</h3>
+            <p class="prod-desc">Kompaktní lineární systémy pro přesné polohování a automatizaci výrobních procesů.</p>
+            <a href="#" class="arrow-link">Více →</a>
+          </article>
+
+          <!-- 02 -->
+          <article class="prod-card reveal" style="transition-delay:.06s">
+            <p class="prod-num">02</p>
+            <svg class="prod-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="17" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="22" cy="22" r="4" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7 22 Q14 12 22 22 Q30 32 37 22" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <line x1="22" y1="5" x2="22" y2="2" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="22" y1="39" x2="22" y2="42" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <h3 class="prod-title">Kuličkové a trapézové šrouby</h3>
+            <p class="prod-desc">Přesné pohybové šrouby s minimálním třením pro vysokou účinnost přenosu síly.</p>
+            <a href="#" class="arrow-link">Více →</a>
+          </article>
+
+          <!-- 03 -->
+          <article class="prod-card reveal" style="transition-delay:.12s">
+            <p class="prod-num">03</p>
+            <svg class="prod-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <line x1="4" y1="10" x2="40" y2="10" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="4" y1="34" x2="40" y2="34" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="4" y1="10" x2="4"  y2="34" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="40" y1="10" x2="40" y2="34" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="13" y="17" width="18" height="10" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="13" y1="22" x2="4" y2="22" stroke="currentColor" stroke-width="1"/>
+              <line x1="31" y1="22" x2="40" y2="22" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <h3 class="prod-title">Lineární vedení</h3>
+            <p class="prod-desc">Vodící tyče, kolejnice a vozíky pro hladký, přesný lineární pohyb v náročných podmínkách.</p>
+            <a href="#" class="arrow-link">Více →</a>
+          </article>
+
+          <!-- 04 -->
+          <article class="prod-card reveal" style="transition-delay:.18s">
+            <p class="prod-num">04</p>
+            <svg class="prod-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <polygon points="22,5 40,36 4,36" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <circle cx="22" cy="29" r="4" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="22" y1="5" x2="22" y2="17" stroke="currentColor" stroke-width="1"/>
+              <line x1="13" y1="36" x2="8" y2="41" stroke="currentColor" stroke-width="1"/>
+              <line x1="31" y1="36" x2="36" y2="41" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <h3 class="prod-title">Strojní součásti</h3>
+            <p class="prod-desc">Ložiska, spojky, hřídele a příslušenství od prémiových evropských výrobců.</p>
+            <a href="#" class="arrow-link">Více →</a>
+          </article>
+
+          <!-- 05 -->
+          <article class="prod-card reveal" style="transition-delay:.24s">
+            <p class="prod-num">05</p>
+            <svg class="prod-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="15" cy="22" r="11" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="33" cy="22" r="7"  stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="15" cy="22" r="4"  stroke="currentColor" stroke-width="1"/>
+              <circle cx="33" cy="22" r="2.5" stroke="currentColor" stroke-width="1"/>
+              <line x1="26" y1="22" x2="26" y2="22" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <h3 class="prod-title">Převodovky a motory</h3>
+            <p class="prod-desc">Planetové převodovky, servomotory a krokové motory pro průmyslové aplikace.</p>
+            <a href="#" class="arrow-link">Více →</a>
+          </article>
+
+          <!-- 06 -->
+          <article class="prod-card reveal" style="transition-delay:.3s">
+            <p class="prod-num">06</p>
+            <svg class="prod-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="8" cy="20" r="6" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="36" cy="24" r="6" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M14 20 Q22 7 30 24" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <line x1="5" y1="20" x2="2" y2="20" stroke="currentColor" stroke-width="1"/>
+              <line x1="39" y1="24" x2="42" y2="24" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <h3 class="prod-title">Řetězové a řemenové převody</h3>
+            <p class="prod-desc">Ozubené řemeny, řetězy a řemenice pro spolehlivý přenos kroutícího momentu.</p>
+            <a href="#" class="arrow-link">Více →</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WINKEL SPOTLIGHT
+    ============================================================ -->
+    <section class="spotlight" aria-labelledby="spot-heading">
+      <div class="wrap">
+        <div class="spot-hd">
+          <p class="chip reveal">Doporučujeme</p>
+          <h2 class="sec-title reveal" style="transition-delay:.1s" id="spot-heading">Winkel systémy</h2>
+        </div>
+
+        <div class="spot-grid">
+          <article class="spot-card reveal from-left">
+            <p class="spot-brand">Winkel Systems</p>
+            <h3 class="spot-title">Pojezdové dráhy<br>pro roboty WINKEL</h3>
+            <p class="spot-desc">
+              Vysokopřesné pojezdové dráhy pro průmyslové roboty. Modulární
+              systém umožňuje snadnou integraci a rozšiřování dle potřeb výroby.
+              Ideální pro svařovací, montážní a manipulační aplikace.
+            </p>
+            <a href="#" class="arrow-link">Zjistit více →</a>
+            <span class="spot-bg-letter" aria-hidden="true">W</span>
+          </article>
+
+          <article class="spot-card reveal" style="transition-delay:.15s">
+            <p class="spot-brand">Winkel Systems</p>
+            <h3 class="spot-title">Polohovací systémy<br>WINKEL X-Y-Z</h3>
+            <p class="spot-desc">
+              Víceosé polohovací systémy pro přesné 3D polohování. Kombinace
+              lineárních os X, Y a Z s vynikající tuhostí a opakovatelností
+              polohy na úrovni mikrometrů.
+            </p>
+            <a href="#" class="arrow-link">Zjistit více →</a>
+            <span class="spot-bg-letter" aria-hidden="true">XYZ</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PARTNERS MARQUEE
+    ============================================================ -->
+    <section class="partners" aria-labelledby="partners-heading">
+      <div class="wrap">
+        <div class="partners-hd">
+          <p class="chip reveal">Certifikovaní distributoři</p>
+          <h2 class="sec-title reveal" style="transition-delay:.1s" id="partners-heading">Naši partneři</h2>
+        </div>
+      </div>
+
+      <div class="marquee-track" role="marquee" aria-label="Partneři">
+        <div class="marquee-belt">
+          <!-- Set 1 -->
+          <span class="partner-chip">Winkel</span>
+          <span class="partner-chip">Hiwin</span>
+          <span class="partner-chip">Camozzi</span>
+          <span class="partner-chip">Unimec</span>
+          <span class="partner-chip">Motus</span>
+          <span class="partner-chip">Motive</span>
+          <span class="partner-chip">Nippon&nbsp;Bearing</span>
+          <span class="partner-chip">IBC</span>
+          <!-- Set 2 (duplicate) -->
+          <span class="partner-chip">Winkel</span>
+          <span class="partner-chip">Hiwin</span>
+          <span class="partner-chip">Camozzi</span>
+          <span class="partner-chip">Unimec</span>
+          <span class="partner-chip">Motus</span>
+          <span class="partner-chip">Motive</span>
+          <span class="partner-chip">Nippon&nbsp;Bearing</span>
+          <span class="partner-chip">IBC</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT
+    ============================================================ -->
+    <section class="about" id="o-firme" aria-labelledby="about-heading">
+      <div class="wrap">
+        <div class="about-grid">
+
+          <div class="about-body reveal from-left">
+            <p class="chip">O společnosti</p>
+            <h2 class="sec-title" style="margin-bottom:2rem" id="about-heading">
+              MATIS s.r.o.<br><span style="color:var(--accent)">Brno</span>
+            </h2>
+            <p>
+              Společnost MATIS s.r.o. je specializovaný dodavatel lineárního vedení,
+              vodících tyčí, kuličkových šroubů, převodovek a příslušenství pro
+              průmyslové aplikace. Působíme na českém a slovenském trhu více než 30 let.
+            </p>
+            <p>
+              Zastupujeme přední světové výrobce lineární techniky — WINKEL, HIWIN,
+              Nippon Bearing, Camozzi a další. Naší prioritou je technická podpora,
+              rychlá expedice a individuální přístup ke každému zákazníkovi.
+            </p>
+            <p>
+              Nabízíme kompletní servis: od technického poradenství přes výběr vhodné
+              komponenty až po dodání a podporu při montáži.
+            </p>
+          </div>
+
+          <div class="reveal" style="transition-delay:.2s">
+            <div class="about-card">
+              <div class="about-row">
+                <span class="about-key">Adresa</span>
+                <span class="about-val">Tvarožná 444 - Rohlenka, Brno</span>
+              </div>
+              <div class="about-row">
+                <span class="about-key">Telefon</span>
+                <span class="about-val">+420 541 244 900</span>
+              </div>
+              <div class="about-row">
+                <span class="about-key">E-mail</span>
+                <span class="about-val">info@matis.cz</span>
+              </div>
+              <div class="about-row">
+                <span class="about-key">Pracovní doba</span>
+                <span class="about-val">Po–Pá &nbsp;8:00–16:00</span>
+              </div>
+              <div class="about-row">
+                <span class="about-key">Právní zápis</span>
+                <span class="about-val">KS Brno, odd. C, vl. 24517</span>
+              </div>
+            </div>
+
+            <div class="map-ph">
+              <div class="map-pin-el">
+                <svg viewBox="0 0 30 30" fill="none" aria-hidden="true">
+                  <path d="M15 2C9.477 2 5 6.477 5 12c0 7.8 10 16 10 16s10-8.2 10-16c0-5.523-4.477-10-10-10z"
+                    stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="15" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span>Tvarožná, Brno</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BLOG / NOVINKY
+    ============================================================ -->
+    <section class="blog" id="kontakty" aria-labelledby="blog-heading">
+      <div class="wrap">
+        <div class="blog-hd">
+          <div>
+            <p class="chip reveal">Aktuálně</p>
+            <h2 class="sec-title reveal" style="transition-delay:.1s" id="blog-heading">Novinky</h2>
+          </div>
+          <a href="#" class="btn btn-ghost reveal" style="transition-delay:.2s;align-self:flex-end">Všechny novinky</a>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card reveal">
+            <p class="blog-date">Leden 2024</p>
+            <h3 class="blog-title">Od ledna 2024 působíme v novém sídle</h3>
+            <p class="blog-excerpt">
+              Přestěhovali jsme se do modernějšího a prostornějšího zázemí na adrese
+              Tvarožná 444 - Rohlenka, Brno. Nové prostory rozšiřují skladové kapacity
+              a umožňují lepší servis pro naše zákazníky.
+            </p>
+            <a href="#" class="arrow-link">Číst více →</a>
+            <span class="blog-n" aria-hidden="true">01</span>
+          </article>
+
+          <article class="blog-card reveal" style="transition-delay:.1s">
+            <p class="blog-date">Říjen 2023</p>
+            <h3 class="blog-title">Mezinárodní strojírenský veletrh v Brně 2023</h3>
+            <p class="blog-excerpt">
+              Zúčastnili jsme se největšího průmyslového veletrhu ve střední Evropě.
+              Představili jsme novinky z portfolia WINKEL a HIWIN a navázali nové
+              partnerské kontakty.
+            </p>
+            <a href="#" class="arrow-link">Číst více →</a>
+            <span class="blog-n" aria-hidden="true">02</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CTA BANNER
+    ============================================================ -->
+    <section class="cta-band" id="poptavka" aria-labelledby="cta-heading">
+      <div class="wrap">
+        <div class="cta-inner">
+          <div class="cta-copy reveal">
+            <h2 class="cta-title" id="cta-heading">
+              Máte technický<br><span style="color:var(--accent)">požadavek?</span>
+            </h2>
+            <p class="cta-sub">Pošlete poptávku — odpovíme do 24 hodin.</p>
+          </div>
+          <a href="mailto:info@matis.cz" class="btn btn-solid btn-lg reveal" style="transition-delay:.25s">
+            Kontaktujte nás
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+
+        <div>
+          <div class="footer-logo">MAT<em>I</em>S</div>
+          <p class="footer-tag">
+            Specialisté na lineární vedení, pohony a strojní komponenty.
+            Více než 30 let zkušeností na českém trhu.
+          </p>
+          <div class="footer-contact">
+            <a href="tel:+420541244900">+420 541 244 900</a>
+            <a href="mailto:info@matis.cz">info@matis.cz</a>
+            <a href="#">Tvarožná 444 - Rohlenka, Brno</a>
+            <a href="#">Po–Pá &nbsp;8:00–16:00</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-col-ttl">Produkty</p>
+          <nav class="footer-col" aria-label="Produkty">
+            <a href="#">Lineární moduly</a>
+            <a href="#">Kuličkové šrouby</a>
+            <a href="#">Lineární vedení</a>
+            <a href="#">Strojní součásti</a>
+            <a href="#">Převodovky</a>
+            <a href="#">Řemenové převody</a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="footer-col-ttl">Firma</p>
+          <nav class="footer-col" aria-label="Firma">
+            <a href="#">O nás</a>
+            <a href="#">Naši partneři</a>
+            <a href="#">Reference</a>
+            <a href="#">Novinky</a>
+            <a href="#">Veletrhy</a>
+          </nav>
+        </div>
+
+        <div>
+          <p class="footer-col-ttl">Podpora</p>
+          <nav class="footer-col" aria-label="Podpora">
+            <a href="#">Katalogy ke stažení</a>
+            <a href="#">CAD modely</a>
+            <a href="#">Technická podpora</a>
+            <a href="#">Poptávkový formulář</a>
+            <a href="#">Pracovní doba</a>
+          </nav>
+        </div>
+
+      </div>
+
+      <div class="footer-bot">
+        <p class="footer-copy">© 2024 MATIS s.r.o. Všechna práva vyhrazena.</p>
+        <p class="footer-reg">Krajský soud Brno, oddíl C, vložka 24517</p>
+        <div class="lang-sw" role="group" aria-label="Volba jazyka">
+          <button class="lang-btn active" aria-pressed="true">CS</button>
+          <button class="lang-btn" aria-pressed="false">SK</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    'use strict';
+
+    // ── Navbar scroll ───────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      nav.classList.toggle('stuck', window.scrollY > 60);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // ── Hamburger / mobile menu ─────────────────────────────────
+    const ham     = document.getElementById('ham');
+    const mobMenu = document.getElementById('mobMenu');
+
+    function toggleMenu() {
+      const isOpen = ham.classList.toggle('open');
+      mobMenu.classList.toggle('open', isOpen);
+      ham.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+    function closeMenu() {
+      ham.classList.remove('open');
+      mobMenu.classList.remove('open');
+      ham.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    ham.addEventListener('click', toggleMenu);
+
+    // ── IntersectionObserver — reveal ───────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // ── Animated counters ────────────────────────────────────────
+    const counters = document.querySelectorAll('[data-count]');
+    const countObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el     = e.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix ?? '';
+        const dur    = 1800;
+        const t0     = performance.now();
+
+        (function tick(now) {
+          const prog  = Math.min((now - t0) / dur, 1);
+          const eased = 1 - Math.pow(1 - prog, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (prog < 1) requestAnimationFrame(tick);
+        })(t0);
+
+        countObs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => countObs.observe(el));
+
+    // ── Hero parallax ────────────────────────────────────────────
+    const heroGrid = document.getElementById('heroGrid');
+    const heroBp   = document.getElementById('heroBp');
+    let lastRaf = 0;
+    window.addEventListener('scroll', () => {
+      const sy = window.scrollY;
+      if (sy > window.innerHeight) return;
+      if (lastRaf) cancelAnimationFrame(lastRaf);
+      lastRaf = requestAnimationFrame(() => {
+        if (heroGrid) heroGrid.style.transform = `translateY(${sy * 0.28}px)`;
+        if (heroBp)   heroBp.style.transform   = `translateY(calc(-50% + ${sy * 0.14}px))`;
+      });
+    }, { passive: true });
+
+    // ── Smooth anchor scroll ──────────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id === '#') return;
+        const el = document.querySelector(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ── Language switcher ─────────────────────────────────────────
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+  </script>
+
+</body>
+</html>
